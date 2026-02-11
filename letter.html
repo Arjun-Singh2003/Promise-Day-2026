@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Letter 💌</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script async src="https://tenor.com/embed.js"></script>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #ffd6ec, #ffe6f3, #fff0f6, #ffd6ec);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Floating Hearts */
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 22px;
+  animation: floatUp linear infinite;
+  opacity: 0.7;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-duration: 14s; }
+.hearts span:nth-child(2) { left: 25%; animation-duration: 18s; }
+.hearts span:nth-child(3) { left: 40%; animation-duration: 16s; }
+.hearts span:nth-child(4) { left: 60%; animation-duration: 20s; }
+.hearts span:nth-child(5) { left: 75%; animation-duration: 15s; }
+.hearts span:nth-child(6) { left: 90%; animation-duration: 19s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Content above hearts */
+body > div {
+  position: relative;
+  z-index: 2;
+}
+
+/* Container width like index page */
+.envelope-container {
+  position: relative;
+  width: 650px;
+  max-width: 90%;
+  cursor: pointer;
+}
+
+/* Envelope */
+.envelope {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(255,105,180,0.3);
+  overflow: hidden;
+}
+
+/* Flap */
+.flap {
+  width: 100%;
+  height: 150px;
+  background: #f8c8dc;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+/* Letter */
+.letter {
+  background: #fffafc;
+  padding: 30px;
+  box-sizing: border-box;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 1.5s ease;
+}
+
+/* Open state */
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.open .letter {
+  max-height: 2500px; /* Large enough to fit all text */
+}
+
+/* Heading Styling (Updated to match Page 2) */
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.2rem; /* Desktop matches Page 2 */
+  color: #e91e63;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.875rem; /* Mobile matches Page 2 */
+  }
+}
+
+/* Letter Text Styling */
+#typedText {
+  white-space: pre-wrap;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #444;
+}
+
+@media (max-width: 768px) {
+  #typedText {
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts">
+  <span>💖</span>
+  <span>💕</span>
+  <span>💗</span>
+  <span>💞</span>
+  <span>💘</span>
+  <span>❤️</span>
+</div>
+
+<div class="text-center">
+
+<h1>For You My Bubu 💖</h1>
+
+<!-- GIF OUTSIDE LETTER -->
+<div class="w-40 mx-auto mb-6">
+  <div class="tenor-gif-embed"
+       data-postid="17902226312132427788"
+       data-share-method="host"
+       data-aspect-ratio="1"
+       data-width="100%">
+  </div>
+</div>
+
+<div class="envelope-container" onclick="openLetter()">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <div id="typedText"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const text = `My Bubu 💕,
+
+I know life feels overwhelming right now 🥺.
+You’re busy with your exams 📚, and I’m busy chasing my career 💼,
+but that doesn’t mean I love you any less.
+
+Not even for a second 💖.
+
+Even if I can’t give you all my time,
+my heart is always with you 💞.
+Every thought, every plan, every dream —
+somehow includes you ✨.
+
+Distance will never reduce what I feel.
+It only makes my love grow stronger 💗.
+
+On this promise day,
+I want you to know —
+I am not leaving.
+I am not drifting away.
+I am here. Always 🤍.
+
+Sometimes I may push you toward your dreams 🚀,
+sometimes I may act strong,
+but it is only because I see your potential,
+and I want the world to see it too 🌎.
+
+You are my princess 👑,
+my angel 😇,
+my safe place 🫶.
+
+And this is my promise —
+I love you ❤️,
+I care for you 💕,
+and I respect you with all my heart 💖.`;
+
+let index = 0;
+let typingStarted = false;
+
+function typeWriter() {
+  if (index < text.length) {
+    document.getElementById("typedText").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeWriter, 25);
+  }
+}
+
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  envelope.classList.add("open");
+
+  if (!typingStarted) {
+    setTimeout(typeWriter, 700);
+    typingStarted = true;
+  }
+}
+</script>
+
+</body>
+</html>

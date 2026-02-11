@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Are You Sure? 💭</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script async src="https://tenor.com/embed.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #ffcce6, #ffe6f2, #fff0f5, #ffcce6);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  text-align: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Floating Hearts */
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 22px;
+  animation: floatUp linear infinite;
+  opacity: 0.7;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-duration: 14s; }
+.hearts span:nth-child(2) { left: 25%; animation-duration: 18s; }
+.hearts span:nth-child(3) { left: 40%; animation-duration: 16s; }
+.hearts span:nth-child(4) { left: 60%; animation-duration: 20s; }
+.hearts span:nth-child(5) { left: 75%; animation-duration: 15s; }
+.hearts span:nth-child(6) { left: 90%; animation-duration: 19s; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* Keep content above hearts */
+body > div {
+  position: relative;
+  z-index: 2;
+}
+
+/* Heading Styling */
+h1 {
+  font-family: 'Dancing Script', cursive;
+  letter-spacing: 1px;
+}
+
+/* Romantic Button (same as Page 1) */
+.romantic-btn {
+  margin-top: 25px;
+  padding: 14px 38px;
+  font-size: 18px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #ff4d88, #ff80aa);
+  box-shadow: 0 8px 20px rgba(255, 77, 136, 0.4);
+  transition: all 0.3s ease;
+}
+
+.romantic-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(255, 77, 136, 0.6);
+}
+
+.romantic-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .romantic-btn {
+    padding: 12px 28px;
+    font-size: 16px;
+  }
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts">
+  <span>💖</span>
+  <span>💕</span>
+  <span>💗</span>
+  <span>💞</span>
+  <span>💘</span>
+  <span>❤️</span>
+</div>
+
+<div class="w-full px-4">
+
+<h1 id="question" class="text-3xl md:text-5xl font-bold text-pink-600 mb-6">
+Do you really want to open it? 💌
+</h1>
+
+<!-- FIRST GIF -->
+<div id="firstGif" class="mx-auto w-48 md:w-60 mb-6">
+  <div class="tenor-gif-embed"
+       data-postid="3741906134197657056"
+       data-share-method="host"
+       data-aspect-ratio="0.88"
+       data-width="100%">
+  </div>
+</div>
+
+<!-- REALLY GIF -->
+<div id="reallyGif" class="hidden mx-auto w-48 md:w-60 mb-6">
+  <div class="tenor-gif-embed"
+       data-postid="22403080"
+       data-share-method="host"
+       data-aspect-ratio="0.978125"
+       data-width="100%">
+  </div>
+</div>
+
+<!-- OPENING GIF -->
+<div id="openingGif" class="hidden mx-auto w-48 md:w-60 mb-6">
+  <div class="tenor-gif-embed"
+       data-postid="24985048"
+       data-share-method="host"
+       data-aspect-ratio="0.890625"
+       data-width="100%">
+  </div>
+</div>
+
+<button onclick="nextStep()" class="romantic-btn">
+Yes 💖
+</button>
+
+</div>
+
+<script>
+let step = 1;
+
+function nextStep() {
+  const question = document.getElementById("question");
+  const firstGif = document.getElementById("firstGif");
+  const reallyGif = document.getElementById("reallyGif");
+  const openingGif = document.getElementById("openingGif");
+  const button = document.querySelector("button");
+
+  if (step === 1) {
+    question.innerHTML = "REALLY??!!! 😳💞";
+    firstGif.classList.add("hidden");
+    reallyGif.classList.remove("hidden");
+    step = 2;
+  } 
+  else if (step === 2) {
+    question.innerHTML = "Opening your letter... 💌✨";
+    reallyGif.classList.add("hidden");
+    openingGif.classList.remove("hidden");
+    button.style.display = "none";
+
+    setTimeout(() => {
+      window.location.href = "letter.html";
+    }, 2000);
+  }
+}
+</script>
+
+</body>
+</html>
